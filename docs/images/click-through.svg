@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" font-family="'Yu Gothic UI','Meiryo','Hiragino Sans','Noto Sans JP',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffb347"/>
+    </marker>
+    <marker id="stop" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8">
+      <circle cx="5" cy="5" r="4" fill="#ffb347"/>
+    </marker>
+    <g id="cursor">
+      <path d="M0,0 l0,30 l8,-7 l5.5,12 l5,-2.3 l-5.4,-11.6 l10.6,-1 z" fill="#ffffff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="440" fill="#151b28"/>
+
+  <!-- ===== left: normal ===== -->
+  <text x="60" y="52" font-size="22" font-weight="bold" fill="#ffffff">通常モード</text>
+  <text x="60" y="80" font-size="15" fill="#a9b3c6">クリック・ドラッグはオーバーレイが受け取る（移動・スクロール・リサイズ）</text>
+
+  <!-- back app layer -->
+  <g transform="translate(110,250) skewX(-30)">
+    <rect x="0" y="0" width="400" height="120" rx="8" fill="#f4f6fa"/>
+    <rect x="0" y="0" width="400" height="20" rx="8" fill="#2b6cc4"/>
+    <rect x="20" y="40" width="250" height="12" rx="6" fill="#cfd6e2"/>
+    <rect x="20" y="64" width="300" height="12" rx="6" fill="#cfd6e2"/>
+    <rect x="20" y="88" width="200" height="12" rx="6" fill="#cfd6e2"/>
+  </g>
+  <text x="478" y="330" font-size="14" fill="#a9b3c6">背面のアプリ</text>
+  <!-- overlay layer -->
+  <g transform="translate(110,150) skewX(-30)">
+    <rect x="0" y="0" width="400" height="120" rx="8" fill="#303030" fill-opacity=".75" stroke="#ffb347" stroke-width="2"/>
+    <rect x="20" y="30" width="220" height="12" rx="6" fill="#ffffff"/>
+    <rect x="20" y="54" width="280" height="12" rx="6" fill="#ffffff"/>
+    <rect x="20" y="78" width="180" height="12" rx="6" fill="#ffffff"/>
+  </g>
+  <text x="478" y="230" font-size="14" fill="#ffb347">TextOverlay</text>
+
+  <path d="M300,108 L300,192" stroke="#ffb347" stroke-width="2.5" marker-end="url(#stop)"/>
+  <use href="#cursor" x="292" y="96"/>
+  <text x="330" y="140" font-size="14" fill="#ffffff">クリックはここで止まる</text>
+
+  <!-- divider -->
+  <line x1="600" y1="30" x2="600" y2="410" stroke="#2c3548" stroke-width="2"/>
+
+  <!-- ===== right: click-through ===== -->
+  <text x="650" y="52" font-size="22" font-weight="bold" fill="#ffffff">クリック透過モード</text>
+  <text x="650" y="80" font-size="15" fill="#a9b3c6">表示したまま、背面のアプリを普通に操作できる</text>
+
+  <g transform="translate(700,250) skewX(-30)">
+    <rect x="0" y="0" width="400" height="120" rx="8" fill="#f4f6fa" stroke="#ffb347" stroke-width="2"/>
+    <rect x="0" y="0" width="400" height="20" rx="8" fill="#2b6cc4"/>
+    <rect x="20" y="40" width="250" height="12" rx="6" fill="#cfd6e2"/>
+    <rect x="20" y="64" width="300" height="12" rx="6" fill="#cfd6e2"/>
+    <rect x="20" y="88" width="200" height="12" rx="6" fill="#cfd6e2"/>
+    <rect x="200" y="60" width="90" height="26" rx="5" fill="#2b6cc4"/>
+  </g>
+  <text x="1066" y="330" font-size="14" fill="#ffb347">背面のアプリ</text>
+  <g transform="translate(700,150) skewX(-30)">
+    <rect x="0" y="0" width="400" height="120" rx="8" fill="#303030" fill-opacity=".45" stroke="#888" stroke-dasharray="6 5"/>
+    <rect x="20" y="30" width="220" height="12" rx="6" fill="#ffffff" opacity=".85"/>
+    <rect x="20" y="54" width="280" height="12" rx="6" fill="#ffffff" opacity=".85"/>
+    <rect x="20" y="78" width="180" height="12" rx="6" fill="#ffffff" opacity=".85"/>
+    <!-- toolbar still active -->
+    <rect x="300" y="6" width="90" height="18" rx="4" fill="#0078d4"/>
+  </g>
+  <text x="1066" y="222" font-size="14" fill="#a9b3c6">TextOverlay</text><text x="1066" y="242" font-size="13" fill="#a9b3c6">（クリックを素通り）</text>
+
+  <path d="M880,108 L880,312" stroke="#ffb347" stroke-width="2.5" marker-end="url(#arr)"/>
+  <use href="#cursor" x="872" y="96"/>
+  <text x="910" y="140" font-size="14" fill="#ffffff">クリックが背面まで届く</text>
+
+  <text x="650" y="400" font-size="14" fill="#a9b3c6">切替: ツールバーの透過ボタン または Ctrl+Alt+T（透過中も右上のツールバーだけは操作可能）</text>
+  <text x="60" y="400" font-size="14" fill="#a9b3c6">本文をドラッグで移動、ホイールでスクロール、四辺・四隅でサイズ変更</text>
+</svg>
